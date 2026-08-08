@@ -6,6 +6,7 @@ export type LogRecord = {
   category: string;
   link: string | null;
 };
+
 export type WorkLog = {
   summary: string | null;
   note: string | null;
@@ -15,7 +16,6 @@ export type WorkLog = {
 } | null;
 
 const DOC_ID = "17g92ZF2vU4C3xRwl1hDkKXwVl_ivkCHWPmY-hIdLM9s";
-const GATEWAY = "https://connector-gateway.lovable.dev/google_docs/v1";
 
 type DocParagraph = {
   paragraph?: {
@@ -67,20 +67,17 @@ function slugify(value: string) {
 }
 
 /**
- * Reads the live work doc through the Google Docs connector gateway.
- * Returns null when the connector is not linked yet, so the UI can degrade
- * instead of showing invented entries.
+ * Reads live work log doc if GOOGLE_DOCS_API_KEY is present.
+ * Gracefully returns null when external integration is unconfigured,
+ * allowing the Work Log page to render standard fallbacks without SSR error.
  */
 export async function fetchWorkLog(): Promise<WorkLog> {
-  const lovableKey = process.env["LOVABLE_API_KEY"];
-  const connectionKey = process.env["GOOGLE_DOCS_API_KEY"];
-  if (!lovableKey || !connectionKey) return null;
+  const apiKey = process.env["GOOGLE_DOCS_API_KEY"];
+  if (!apiKey) return null;
 
   try {
-    const res = await fetch(`${GATEWAY}/documents/${DOC_ID}`, {
+    const res = await fetch(`https://docs.googleapis.com/v1/documents/${DOC_ID}?key=${apiKey}`, {
       headers: {
-        Authorization: `Bearer ${lovableKey}`,
-        "X-Connection-Api-Key": connectionKey,
         Accept: "application/json",
       },
     });
@@ -115,7 +112,6 @@ export async function fetchWorkLog(): Promise<WorkLog> {
       if (!rows.length) continue;
       const header = (rows[0]?.tableCells ?? []).map((c) => cellText(c).toLowerCase());
 
-      // The shipped-work ledger: Website Name | Company | Role | Category | Links
       const isLedger =
         header.length >= 3 &&
         header.some((h) => h.includes("name")) &&
@@ -138,7 +134,6 @@ export async function fetchWorkLog(): Promise<WorkLog> {
         continue;
       }
 
-      // The stat strip near the top of the doc.
       for (const row of rows) {
         for (const cell of row.tableCells ?? []) {
           const text = cellText(cell);

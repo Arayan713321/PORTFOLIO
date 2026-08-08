@@ -48,7 +48,7 @@ function SectionHeader({ icon: Icon, title }: { icon: any; title: string }) {
   );
 }
 
-export function ProjectDetail() {
+function ProjectDetail() {
   const { project } = Route.useLoaderData() as { project: Project };
 
   return (

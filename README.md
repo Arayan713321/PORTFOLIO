@@ -1,29 +1,49 @@
-# Welcome to your Lovable project
+# Aryan Kumar Shaw — Portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Software Engineer & E-Commerce Specialist building high-performance Shopify storefronts, mobile applications, applied AI systems, and modern web applications across 12+ live deployments.
 
-## Build with Lovable
+## Tech Stack
+- **UI Framework**: React 19, TypeScript
+- **Build Tool**: Vite 8
+- **Routing & SSR**: TanStack Router & TanStack Start
+- **Server Engine**: Nitro Engine
+- **Styling**: Tailwind CSS v4
+- **Animations**: Framer Motion / Motion, Lenis Smooth Scroll
+- **Deployment**: Vercel Serverless SSR
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Project Structure
+```
+src/
+├── components/     # UI primitives, cards, navigation, and section layouts
+├── routes/         # File-based TanStack Router pages (/work, /shopify, /about, /contact, /log)
+├── data/           # Central site data, personal info, and project case studies
+├── lib/            # Utilities & server functions
+├── hooks/          # Custom React hooks
+└── styles.css      # Global CSS design tokens
+```
 
 ## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+Install dependencies and run the local development server:
+```bash
+npm install
 npm run dev
 ```
 
-## Built with
+## Production Build
+To create a production build locally:
+```bash
+npm run build
+```
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+To run a production build configured specifically for Vercel deployment:
+```powershell
+$env:NITRO_PRESET="vercel"; npm run build
+```
+
+To preview the production build locally:
+```bash
+npm run preview
+```
+
+## Deployment
+This project is connected directly via GitHub to **Vercel** (`portfolio-two-eosin-49.vercel.app`) using automatic SSR deployment.

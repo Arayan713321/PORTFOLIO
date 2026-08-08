@@ -58,7 +58,6 @@
 - **Dead/Redundant Error Capture Utilities:**
   - `src/lib/error-capture.ts`
   - `src/lib/error-page.ts`
-  - `src/lib/lovable-error-reporting.ts`
 
 ---
 
