@@ -124,6 +124,12 @@ export const experience: Experience[] = [
       },
       { name: "HKP Writes", url: "https://hkpwrites.com", category: "WordPress", thumb: hkpShot },
       {
+        name: "Beyond Drama",
+        url: null,
+        category: "WordPress · Custom coding",
+        status: "Link to be added",
+      },
+      {
         name: "Hendrix Pharmaceuticals",
         url: "https://hendrixpharma.com",
         category: "WordPress · Custom coding",

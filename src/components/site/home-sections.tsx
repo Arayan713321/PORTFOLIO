@@ -15,7 +15,7 @@ import { useId, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-import courtPhoto from "@/assets/arayan-court.webp";
+import courtPhoto from "@/assets/arayan-court-cutout.webp";
 import { certifications, education, jobSimulations, site, skillGroups, story } from "@/data/site";
 import { skillIcons } from "./icons";
 import { FadeIn, Magnetic, Reveal, btn } from "./motion-bits";
@@ -158,18 +158,18 @@ export function PortraitPop({ className, priority }: { className?: string; prior
       >
         <div className="absolute inset-0 bg-[radial-gradient(var(--ink)_1.5px,transparent_1.5px)] bg-[size:18px_18px] opacity-15" />
       </div>
-      {/* The court photo sits inside the rounded frame */}
-      <div className="absolute inset-x-0 bottom-0 top-[20%] overflow-hidden rounded-[2.5rem]">
+      {/* The cutout pops out of the lime panel */}
+      <div className="absolute inset-x-0 bottom-0 top-[2%] overflow-hidden rounded-b-[2.5rem]">
         <motion.img
           style={{ y }}
           src={courtPhoto}
-          alt="Arayan Kumar Shaw on a basketball court at night"
-          width={720}
-          height={720}
+          alt="Arayan Kumar Shaw"
+          width={445}
+          height={1041}
           {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
           decoding="async"
           draggable={false}
-          className="size-full select-none object-cover object-top"
+          className="mx-auto h-full w-auto max-w-none select-none object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.35)]"
         />
       </div>
 

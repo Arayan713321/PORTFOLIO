@@ -21,7 +21,7 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 
-import portrait from "@/assets/arayan-portrait.webp";
+import portrait from "@/assets/arayan-cutout.webp";
 import { projects, site, type Project } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { projectIcons } from "./icons";
@@ -225,8 +225,8 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Portrait framed cleanly inside the arch */}
-        <div className="absolute bottom-0 left-1/2 top-[34%] w-[calc(var(--hh)*0.66)] -translate-x-1/2 overflow-hidden rounded-t-full [perspective:1200px]">
+        {/* Portrait cutout standing in front of the arch */}
+        <div className="absolute bottom-0 left-1/2 top-[18%] w-[calc(var(--hh)*0.72)] -translate-x-1/2 [perspective:1200px]">
           <motion.div
             style={{ rotateX, rotateY }}
             className="flex size-full origin-bottom justify-center"
@@ -234,11 +234,11 @@ export function Hero() {
             <motion.img
               src={portrait}
               alt="Arayan Kumar Shaw"
-              width={720}
-              height={932}
+              width={666}
+              height={1277}
               fetchPriority="high"
               decoding="async"
-              className="size-full select-none object-cover object-top"
+              className="h-full w-auto max-w-none select-none object-contain object-bottom drop-shadow-[0_24px_32px_rgba(0,0,0,0.45)]"
               draggable={false}
               initial={{ y: 16, opacity: 1 }}
               animate={{ y: 0, opacity: 1 }}
