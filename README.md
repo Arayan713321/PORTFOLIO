@@ -12,9 +12,9 @@ Portfolio of **Arayan Kumar Shaw** (Web Developer · Software Developer · AI Ap
 ## Routes
 
 - `/` — Editorial hero, live client deck, experience scroll journey, project showcase, education, and skills
-- `/work` — Client sites grouped by employer/freelance + personal projects
+- `/work` — Combined client sites (Shopify, WordPress, custom web builds) + personal projects
 - `/work/$slug` — Project detail pages (`syntrix-ai`, `tars-chat`, `promptlens`, `flutter-apps`, `harry-potter-app`)
-- `/clients` — Shopify, WordPress, and custom web builds
+- `/clients` — Redirects (`301`) to `/work`
 - `/about` — Story, education, leadership, certifications, and virtual job simulations
 - `/contact` — Contact form (validated with Zod + honeypot + rate limit) and direct links
 

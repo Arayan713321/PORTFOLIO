@@ -21,7 +21,6 @@ import { Monogram } from "./type-fx";
 
 const NAV = [
   { to: "/work", label: "Work" },
-  { to: "/clients", label: "Client sites" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;

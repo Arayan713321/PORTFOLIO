@@ -33,12 +33,28 @@ function WorkPage() {
   return (
     <>
       <PageHeader
-        label="Work"
+        label="Work & Client sites"
         title="Work"
-        intro="Development, customisation and implementation across client websites, grouped by company, followed by my own projects. Linked sites open in a new tab."
+        intro="Client websites across Shopify, WordPress, and custom builds alongside my personal and AI projects. Linked sites open in a new tab."
       />
-      <ClientGrid />
-      <section className="shell pt-24 sm:pt-32">
+      <div className="shell -mt-4 mb-12 flex flex-wrap gap-3 sm:mb-16">
+        <a
+          href="#client-sites"
+          className="label-mono rounded-full border border-border px-4 py-2 transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+        >
+          Client sites
+        </a>
+        <a
+          href="#projects"
+          className="label-mono rounded-full border border-border px-4 py-2 transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+        >
+          Personal projects
+        </a>
+      </div>
+      <div id="client-sites" className="scroll-mt-24">
+        <ClientGrid />
+      </div>
+      <section id="projects" className="shell scroll-mt-24 pt-24 sm:pt-32">
         <p className="label-mono text-highlight">Personal projects</p>
         <Reveal as="h2" text="Projects" className="font-display mt-3 text-7xl sm:text-9xl" />
         <div className="mt-10 grid grid-cols-1 gap-6 pb-10 sm:grid-cols-2 lg:grid-cols-3">
