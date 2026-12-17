@@ -1,64 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Section, Reveal } from "@/components/site/primitives";
-import { WorkCard } from "@/components/site/WorkCard";
-import { PROJECTS, type ProjectCategory } from "@/data/site";
 
-const TITLE = "Projects & Case Studies — Arayan Kumar Shaw";
-const DESCRIPTION =
-  "Production projects across Commerce & Shopify, AI & Full Stack systems, and Mobile & Software engineering. Deep dive into problem statements, architecture, trade-offs, and outcomes.";
+import { FadeIn, Reveal } from "@/components/site/motion-bits";
+import { PageHeader, ProjectCard } from "@/components/site/sections";
+import { ClientGrid } from "@/components/site/work-bits";
+import { projects, site } from "@/data/site";
+
+const title = "Work | Arayan Kumar Shaw";
+const description =
+  "Work by Arayan Kumar Shaw: live Shopify and WordPress client sites, plus Syntrix AI, TARS Chat, PromptLens (prototype) and mobile apps.";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${site.siteUrl}/work` },
+      { property: "og:image", content: site.ogImage },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: site.ogImage },
     ],
+    links: [{ rel: "canonical", href: `${site.siteUrl}/work` }],
   }),
-  component: WorkIndex,
+  component: WorkPage,
 });
 
-const CATEGORIES: ProjectCategory[] = [
-  "Commerce & Shopify",
-  "AI & Full Stack",
-  "Mobile & Software",
-];
-
-function WorkIndex() {
+function WorkPage() {
   return (
-    <div className="pt-14">
-      <Section
-        as="h1"
-        index="Projects"
-        label="Engineering Portfolio"
-        title="Production builds, architectures, and case studies."
-        intent="Every project represents shipped software with documented architecture decisions, challenges, trade-offs, and measurable outcomes."
-      >
-        <div className="space-y-16">
-          {CATEGORIES.map((cat) => {
-            const items = PROJECTS.filter((p) => p.category === cat);
-            if (items.length === 0) return null;
-            return (
-              <div key={cat} id={cat.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
-                <div className="mb-6 flex items-baseline justify-between border-b border-border pb-3">
-                  <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-foreground">{cat}</h2>
-                  <span className="label-mono text-muted-foreground">
-                    {String(items.length).padStart(2, "0")} Shipped Projects
-                  </span>
-                </div>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {items.map((p, i) => (
-                    <Reveal key={p.slug} delay={i * 0.04}>
-                      <WorkCard project={p} />
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+    <>
+      <PageHeader
+        label="Work"
+        title="Work"
+        intro="Development, customisation and implementation across client websites, grouped by company, followed by my own projects. Linked sites open in a new tab."
+      />
+      <ClientGrid />
+      <section className="shell pt-24 sm:pt-32">
+        <p className="label-mono text-highlight">Personal projects</p>
+        <Reveal as="h2" text="Projects" className="font-display mt-3 text-7xl sm:text-9xl" />
+        <div className="mt-10 grid grid-cols-1 gap-6 pb-10 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => (
+            <FadeIn key={p.slug} delay={(i % 3) * 0.1}>
+              <ProjectCard project={p} index={i} className="h-full" />
+            </FadeIn>
+          ))}
         </div>
-      </Section>
-    </div>
+      </section>
+    </>
   );
 }

@@ -11,10 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ClientsRouteImport } from './routes/clients'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as LogRouteImport } from './routes/log'
-import { Route as ShopifyIndexRouteImport } from './routes/shopify.index'
-import { Route as ShopifySlugRouteImport } from './routes/shopify.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 
@@ -28,24 +26,14 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientsRoute = ClientsRouteImport.update({
+  id: '/clients',
+  path: '/clients',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LogRoute = LogRouteImport.update({
-  id: '/log',
-  path: '/log',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShopifyIndexRoute = ShopifyIndexRouteImport.update({
-  id: '/shopify/',
-  path: '/shopify/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShopifySlugRoute = ShopifySlugRouteImport.update({
-  id: '/shopify/$slug',
-  path: '/shopify/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
@@ -62,75 +50,49 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
-  '/log': typeof LogRoute
-  '/shopify/$slug': typeof ShopifySlugRoute
   '/work/$slug': typeof WorkSlugRoute
-  '/shopify/': typeof ShopifyIndexRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
-  '/log': typeof LogRoute
-  '/shopify/$slug': typeof ShopifySlugRoute
   '/work/$slug': typeof WorkSlugRoute
-  '/shopify': typeof ShopifyIndexRoute
   '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
-  '/log': typeof LogRoute
-  '/shopify/$slug': typeof ShopifySlugRoute
   '/work/$slug': typeof WorkSlugRoute
-  '/shopify/': typeof ShopifyIndexRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/about'
-    | '/contact'
-    | '/log'
-    | '/shopify/$slug'
-    | '/work/$slug'
-    | '/shopify/'
-    | '/work/'
+  fullPaths: '/' | '/about' | '/clients' | '/contact' | '/work/$slug' | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/about'
-    | '/contact'
-    | '/log'
-    | '/shopify/$slug'
-    | '/work/$slug'
-    | '/shopify'
-    | '/work'
+  to: '/' | '/about' | '/clients' | '/contact' | '/work/$slug' | '/work'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/clients'
     | '/contact'
-    | '/log'
-    | '/shopify/$slug'
     | '/work/$slug'
-    | '/shopify/'
     | '/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ClientsRoute: typeof ClientsRoute
   ContactRoute: typeof ContactRoute
-  LogRoute: typeof LogRoute
-  ShopifySlugRoute: typeof ShopifySlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
-  ShopifyIndexRoute: typeof ShopifyIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
@@ -150,32 +112,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clients': {
+      id: '/clients'
+      path: '/clients'
+      fullPath: '/clients'
+      preLoaderRoute: typeof ClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/log': {
-      id: '/log'
-      path: '/log'
-      fullPath: '/log'
-      preLoaderRoute: typeof LogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shopify/': {
-      id: '/shopify/'
-      path: '/shopify'
-      fullPath: '/shopify/'
-      preLoaderRoute: typeof ShopifyIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shopify/$slug': {
-      id: '/shopify/$slug'
-      path: '/shopify/$slug'
-      fullPath: '/shopify/$slug'
-      preLoaderRoute: typeof ShopifySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/': {
@@ -198,11 +146,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ClientsRoute: ClientsRoute,
   ContactRoute: ContactRoute,
-  LogRoute: LogRoute,
-  ShopifySlugRoute: ShopifySlugRoute,
   WorkSlugRoute: WorkSlugRoute,
-  ShopifyIndexRoute: ShopifyIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport

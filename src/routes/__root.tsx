@@ -6,13 +6,22 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { Nav } from "@/components/site/Nav";
-import { Footer } from "@/components/site/Footer";
-import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { MotionConfig } from "motion/react";
+import { Toaster } from "@/components/ui/sonner";
+import {
+  CommandPalette,
+  Cursor,
+  Footer,
+  Intro,
+  Nav,
+  PageTransition,
+  SmoothScroll,
+} from "@/components/site/chrome";
 
 function NotFoundComponent() {
   return (
@@ -36,7 +45,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -73,39 +82,35 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    // Replace these placeholders with the app's name and description when first building the app.
+    // Each content route, / included, must still set its own head(). Never add og:image or
+    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aryan Kumar Shaw — Software Engineer, Shopify Developer, and Product Builder." },
+      { name: "theme-color", content: "#101526" },
+      { title: "Arayan Kumar Shaw | Web & AI Application Developer" },
       {
         name: "description",
         content:
-          "Aryan Kumar Shaw — Software Engineer, Shopify Developer, and Product Builder. Building high-performance storefronts, mobile apps, and applied AI applications.",
+          "Portfolio of Arayan Kumar Shaw: Shopify and web developer building toward AI applications.",
       },
-      { name: "author", content: "Aryan Kumar Shaw" },
+      { name: "author", content: "Arayan Kumar Shaw" },
+      { property: "og:site_name", content: "Arayan Kumar Shaw" },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Aryan Kumar Shaw — Software Engineer, Shopify Developer, and Product Builder." },
-      { property: "og:description", content: "Software Engineer, Shopify Developer, and Product Builder. Portfolio, case studies, and production builds." },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Aryan Kumar Shaw — Software Engineer, Shopify Developer, and Product Builder." },
-      { name: "twitter:description", content: "Software Engineer, Shopify Developer, and Product Builder." },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "preconnect", href: "https://api.fontshare.com" },
-      {
-        rel: "stylesheet",
-        href: "https://api.fontshare.com/v2/css?f[]=general-sans@700,800,600,500&display=swap",
-      },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
   }),
@@ -119,14 +124,15 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <HeadContent />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("aks-theme");if(t==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){}})()`,
+            __html:
+              "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark');if(sessionStorage.getItem('intro'))document.documentElement.dataset.intro='seen'}catch(e){}",
           }}
         />
-        <HeadContent />
       </head>
-      <body suppressHydrationWarning className="bg-background text-foreground selection:bg-primary/20 selection:text-primary">
+      <body>
         {children}
         <Scripts />
       </body>
@@ -139,19 +145,27 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SmoothScroll />
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
-      >
-        Skip to content
-      </a>
-      <Nav />
-      <main id="main" className="min-h-screen bg-background">
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-      </main>
-      <Footer />
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <MotionConfig reducedMotion="user">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <Intro />
+        <Cursor />
+        <Nav />
+        <CommandPalette />
+        <div id="content">
+          <PageTransition>
+            <Outlet />
+          </PageTransition>
+        </div>
+        <Footer />
+        <Toaster />
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

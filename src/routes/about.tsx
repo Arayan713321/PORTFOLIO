@@ -1,115 +1,108 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Section, Reveal, Chip } from "@/components/site/primitives";
-import { Timeline } from "@/components/site/Timeline";
-import { Skills } from "@/components/site/Skills";
-import { ExplorationGallery } from "@/components/site/ExplorationGallery";
-import {
-  PERSONAL,
-  PRINCIPLES,
-  EDUCATION,
-  CERTIFICATIONS,
-} from "@/data/site";
-import { PRIMARY_PORTRAIT } from "@/data/gallery";
 
-const TITLE = "About Arayan Kumar Shaw — Software Engineer & Product Builder";
-const DESCRIPTION =
-  "How I work: outcome-first engineering across Shopify commerce, product frontends, mobile apps and applied AI. Experience, principles, capabilities, and background.";
+import { PortraitPop } from "@/components/site/home-sections";
+import { FadeIn, Reveal } from "@/components/site/motion-bits";
+import { PageHeader } from "@/components/site/sections";
+import { certifications, education, jobSimulations, leadership, site, story } from "@/data/site";
+
+const title = "About | Arayan Kumar Shaw";
+const description =
+  "About Arayan Kumar Shaw: web developer with a B.Tech in Computer Science and Engineering from UEM Jaipur, certifications and leadership.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "profile" },
+      { property: "og:url", content: `${site.siteUrl}/about` },
+      { property: "og:image", content: site.ogImage },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: site.ogImage },
     ],
+    links: [{ rel: "canonical", href: `${site.siteUrl}/about` }],
   }),
   component: AboutPage,
 });
 
+function Section({
+  label,
+  title: heading,
+  children,
+}: {
+  label: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="shell grid gap-6 border-t border-border py-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 sm:py-20">
+      <div>
+        <p className="label-mono text-highlight">{label}</p>
+        <Reveal as="h2" text={heading} className="font-display mt-3 text-5xl sm:text-7xl" />
+      </div>
+      <FadeIn className="min-w-0">{children}</FadeIn>
+    </section>
+  );
+}
+
 function AboutPage() {
   return (
-    <div className="pt-14">
-      <Section as="h1" index="About" label="Who I am" title={PERSONAL.headline}>
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal className="space-y-6">
-            <p className="text-lg leading-relaxed md:text-xl">{PERSONAL.summary}</p>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              I started with production client storefronts — Shopify Liquid themes where a slow product page directly costs a sale — then expanded into cross-platform mobile apps, full-stack systems, and applied RAG AI models. The core engineering standard remains identical: understand the business objective, architect the smallest robust implementation, and measure the real outcome once deployed.
-            </p>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Completing my B.Tech CS degree at University of Engineering and Management, Jaipur, while actively developing production systems for brands across skincare, cosmeceuticals, fine jewellery, and lifestyle wellness. {PERSONAL.availability}.
-            </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
-              <img
-                src={PRIMARY_PORTRAIT}
-                alt={`Portrait of ${PERSONAL.name}`}
-                className="aspect-4/5 w-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-
-      <Section
-        index="Exploration"
-        label="Trips & Life"
-        title="Visual Expeditions & Mountain Treks"
-        tone="surface"
-      >
-        <ExplorationGallery />
-      </Section>
-
-      <Section
-        index="Principles"
-        label="Engineering Philosophy"
-        title="Rules guiding every build."
-      >
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
-          {PRINCIPLES.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.05} className="bg-background">
-              <div className="h-full p-6 md:p-8">
-                <span className="label-mono text-primary">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 text-xl md:text-2xl font-medium">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-              </div>
-            </Reveal>
+    <>
+      <PageHeader label="About" title="My story" />
+      <section className="shell grid gap-12 overflow-x-clip pb-16 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start md:gap-16">
+        <PortraitPop priority className="md:sticky md:top-28" />
+        <div className="space-y-6 text-xl leading-relaxed md:pt-6 sm:text-2xl">
+          {story.map((p) => (
+            <FadeIn key={p}>
+              <p>{p}</p>
+            </FadeIn>
           ))}
+          <p className="label-mono text-muted-foreground">{site.roles.join(" · ")}</p>
+        </div>
+      </section>
+
+      <Section label="Education" title="Studies">
+        <h3 className="text-2xl font-semibold">{education.degree}</h3>
+        <p className="mt-2 text-lg text-muted-foreground">{education.school}</p>
+        <p className="label-mono mt-4">
+          {education.period} · {education.grade}
+        </p>
+      </Section>
+
+      <Section label="Leadership" title="Beyond code">
+        <ul className="divide-y divide-border">
+          {leadership.map((l) => (
+            <li key={l} className="flex gap-4 py-4 text-lg">
+              <span aria-hidden className="mt-2.5 size-2 shrink-0 rotate-45 bg-highlight" />
+              {l}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section label="Certifications" title="Certified">
+        <ul className="divide-y divide-border">
+          {certifications.map((c) => (
+            <li
+              key={c.name}
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-4"
+            >
+              <span className="text-lg">{c.name}</span>
+              <span className="label-mono shrink-0 text-muted-foreground">{c.date}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 rounded-2xl border border-dashed border-border p-5">
+          <p className="label-mono text-muted-foreground">
+            Virtual job simulations (not certifications)
+          </p>
+          <p className="mt-2 text-lg">{jobSimulations.join(" · ")}</p>
         </div>
       </Section>
-
-      <Section index="Experience" label="Career History" title="Engineering Roles & Deliverables" tone="surface">
-        <Timeline />
-      </Section>
-
-      <Section index="Capabilities" label="Technical Capabilities" title="Engineering Toolkit & Specializations">
-        <Skills />
-      </Section>
-
-      <Section index="Background" label="Education & Credentials" title="Academic Background & Certifications" tone="surface">
-        <div className="grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-2xl border border-border bg-surface p-6 md:p-8">
-            <p className="label-mono text-muted-foreground">Education</p>
-            <h3 className="mt-3 text-xl font-medium text-foreground">{EDUCATION.degree}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{EDUCATION.institution}</p>
-            <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-              <span className="label-mono text-muted-foreground">{EDUCATION.period}</span>
-              <span className="label-mono text-primary font-semibold">CGPA {EDUCATION.cgpa}</span>
-            </div>
-          </Reveal>
-          <Reveal delay={0.05} className="rounded-2xl border border-border bg-surface p-6 md:p-8">
-            <p className="label-mono text-muted-foreground">Professional Certifications</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {CERTIFICATIONS.map((c) => (
-                <Chip key={c}>{c}</Chip>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-    </div>
+    </>
   );
 }

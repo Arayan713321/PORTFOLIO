@@ -1,49 +1,57 @@
-# Aryan Kumar Shaw — Portfolio
+# Arayan Kumar Shaw — Portfolio
 
-Software Engineer & E-Commerce Specialist building high-performance Shopify storefronts, mobile applications, applied AI systems, and modern web applications across 12+ live deployments.
+Portfolio of **Arayan Kumar Shaw** (Web Developer · Software Developer · AI Application Developer), built with React 19, TypeScript, TanStack Start + Router, Tailwind CSS v4, Motion, Lenis, Nitro (Vercel preset), and Supabase.
 
-## Tech Stack
-- **UI Framework**: React 19, TypeScript
-- **Build Tool**: Vite 8
-- **Routing & SSR**: TanStack Router & TanStack Start
-- **Server Engine**: Nitro Engine
-- **Styling**: Tailwind CSS v4
-- **Animations**: Framer Motion / Motion, Lenis Smooth Scroll
-- **Deployment**: Vercel Serverless SSR
+## Stack
 
-## Project Structure
-```
-src/
-├── components/     # UI primitives, cards, navigation, and section layouts
-├── routes/         # File-based TanStack Router pages (/work, /shopify, /about, /contact, /log)
-├── data/           # Central site data, personal info, and project case studies
-├── lib/            # Utilities & server functions
-├── hooks/          # Custom React hooks
-└── styles.css      # Global CSS design tokens
-```
+- **Framework:** React 19, TypeScript, Vite 8, TanStack Start & TanStack Router
+- **Server Runtime:** Nitro (`preset: "vercel"`)
+- **Styling & Motion:** Tailwind CSS v4, Motion, Lenis smooth scroll, `cmdk`
+- **Backend / Database:** Supabase (`contact_submissions` table via [drizzle/migrations/0000_create_contact_submissions.sql](drizzle/migrations/0000_create_contact_submissions.sql))
 
-## Development
-Install dependencies and run the local development server:
+## Routes
+
+- `/` — Editorial hero, live client deck, experience scroll journey, project showcase, education, and skills
+- `/work` — Client sites grouped by employer/freelance + personal projects
+- `/work/$slug` — Project detail pages (`syntrix-ai`, `tars-chat`, `promptlens`, `flutter-apps`, `harry-potter-app`)
+- `/clients` — Shopify, WordPress, and custom web builds
+- `/about` — Story, education, leadership, certifications, and virtual job simulations
+- `/contact` — Contact form (validated with Zod + honeypot + rate limit) and direct links
+
+## Local Development
+
 ```bash
 npm install
+cp .env.example .env
+# Fill in SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY (or SUPABASE_SERVICE_ROLE_KEY)
 npm run dev
 ```
 
-## Production Build
-To create a production build locally:
+## Verification & Build
+
 ```bash
+npx tsc --noEmit
+npm run lint
+npm test
 npm run build
 ```
 
-To run a production build configured specifically for Vercel deployment:
-```powershell
-$env:NITRO_PRESET="vercel"; npm run build
-```
+## Environment Variables (Vercel)
 
-To preview the production build locally:
+Set these in **Vercel Project Settings -> Environment Variables** (see `.env.example`):
+
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (optional if using RLS `INSERT` with publishable key)
+- `SUPABASE_PROJECT_ID`
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+- `VITE_SUPABASE_PROJECT_ID`
+
+## Deploy to Vercel
+
 ```bash
-npm run preview
+npx vercel
+# After verifying the preview deployment:
+npx vercel --prod
 ```
-
-## Deployment
-This project is connected directly via GitHub to **Vercel** (`portfolio-two-eosin-49.vercel.app`) using automatic SSR deployment.
