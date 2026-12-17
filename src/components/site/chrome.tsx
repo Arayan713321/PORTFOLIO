@@ -332,9 +332,9 @@ export function Nav() {
         >
           <span
             aria-hidden="true"
-            className="flex size-7 items-center justify-center rounded-full bg-lime font-display text-base text-ink"
+            className="flex size-7 items-center justify-center rounded-full bg-lime text-ink"
           >
-            A
+            <Monogram className="size-4" />
           </span>
           <span className="label-mono hidden sm:inline">{site.name}</span>
           <span className="label-mono sm:hidden">Arayan</span>
