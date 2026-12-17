@@ -26,14 +26,14 @@ export const site = {
   roles: ["Web Developer", "Software Developer", "AI Application Developer"],
   tagline: "Shopify and web developer building toward AI applications.",
   email: "arayan713321@gmail.com",
-  siteUrl: "https://portfolio-two-eosin-49.vercel.app",
-  ogImage: "https://portfolio-two-eosin-49.vercel.app/og-image.png",
+  siteUrl: "https://arayan-kumar-shaw.vercel.app",
+  ogImage: "https://arayan-kumar-shaw.vercel.app/og-image.png",
   resumeUrl: "/Arayan_Kumar_Shaw_Resume.pdf",
   resumeFilename: "Arayan_Kumar_Shaw_Resume.pdf",
   links: {
     linkedin: "https://www.linkedin.com/in/arayan-kumar-shaw-4619551a0/",
     github: "https://github.com/Arayan713321",
-    previousPortfolio: "https://portfolio-two-eosin-49.vercel.app/",
+    previousPortfolio: "https://arayan-kumar-shaw.vercel.app/",
     instagram: "https://www.instagram.com/ix_my_fumes/",
     facebook: "https://www.facebook.com/r.y.n.7526",
     // WhatsApp number 9064508660, with India's +91 country code

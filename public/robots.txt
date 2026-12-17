@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-two-eosin-49.vercel.app/sitemap.xml
+Sitemap: https://arayan-kumar-shaw.vercel.app/sitemap.xml
