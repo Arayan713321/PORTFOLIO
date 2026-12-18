@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { projects, site, socials } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { SocialIcon } from "./icons";
+import { MetricsPill } from "./metrics-pill";
 import { Magnetic, Reveal, btn } from "./motion-bits";
 import { Monogram } from "./type-fx";
 
@@ -592,26 +593,34 @@ export function Footer() {
           <SocialRow className="mt-10" />
         </section>
       )}
-      <div className="shell flex flex-col gap-4 border-t border-border py-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="label-mono text-muted-foreground">{site.name}</p>
-        <ul className="label-mono flex flex-wrap gap-x-6 gap-y-2">
-          {socials.map((x) => (
-            <li key={x.key}>
-              <a {...ext} href={x.url} className="hover:text-highlight">
-                {x.label}
+      <div className="shell flex flex-col gap-5 border-t border-border py-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="label-mono text-muted-foreground">{site.name}</p>
+            <MetricsPill />
+          </div>
+          <ul className="label-mono flex flex-wrap gap-x-6 gap-y-2">
+            {socials.map((x) => (
+              <li key={x.key}>
+                <a {...ext} href={x.url} className="hover:text-highlight">
+                  {x.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={site.resumeUrl}
+                download={site.resumeFilename}
+                className="hover:text-highlight"
+              >
+                Resume
               </a>
             </li>
-          ))}
-          <li>
-            <a
-              href={site.resumeUrl}
-              download={site.resumeFilename}
-              className="hover:text-highlight"
-            >
-              Resume
-            </a>
-          </li>
-        </ul>
+          </ul>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Anonymous view and like counts. No personal data stored.
+        </p>
       </div>
     </footer>
   );

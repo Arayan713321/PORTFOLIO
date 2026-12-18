@@ -12,5 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /owner
 
 Sitemap: https://arayan-kumar-shaw.vercel.app/sitemap.xml

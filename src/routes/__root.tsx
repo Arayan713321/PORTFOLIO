@@ -22,6 +22,7 @@ import {
   PageTransition,
   SmoothScroll,
 } from "@/components/site/chrome";
+import { PageViewTracker } from "@/components/site/metrics-pill";
 
 function NotFoundComponent() {
   return (
@@ -158,6 +159,7 @@ function RootComponent() {
           Skip to content
         </a>
         <SmoothScroll />
+        <PageViewTracker />
         <Intro />
         <Cursor />
         <Nav />

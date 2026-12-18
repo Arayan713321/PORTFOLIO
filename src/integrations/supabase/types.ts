@@ -33,6 +33,57 @@ export type Database = {
         };
         Relationships: [];
       };
+      site_likes: {
+        Row: {
+          country: string | null;
+          created_at: string;
+          id: string;
+          visitor_hash: string;
+        };
+        Insert: {
+          country?: string | null;
+          created_at?: string;
+          id?: string;
+          visitor_hash: string;
+        };
+        Update: {
+          country?: string | null;
+          created_at?: string;
+          id?: string;
+          visitor_hash?: string;
+        };
+        Relationships: [];
+      };
+      site_views: {
+        Row: {
+          country: string | null;
+          created_at: string;
+          day: string;
+          id: string;
+          path: string;
+          referrer_host: string | null;
+          visitor_hash: string;
+        };
+        Insert: {
+          country?: string | null;
+          created_at?: string;
+          day?: string;
+          id?: string;
+          path: string;
+          referrer_host?: string | null;
+          visitor_hash: string;
+        };
+        Update: {
+          country?: string | null;
+          created_at?: string;
+          day?: string;
+          id?: string;
+          path?: string;
+          referrer_host?: string | null;
+          visitor_hash?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
