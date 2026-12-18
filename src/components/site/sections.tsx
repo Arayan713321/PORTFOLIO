@@ -202,7 +202,7 @@ export function Hero() {
         {/* Glow and tilting dashed frame */}
         <motion.div
           style={{ x: glowX, y: glowY }}
-          className="absolute left-1/2 top-[26%] aspect-square h-[72%] -translate-x-1/2 rounded-full bg-[var(--glow)] blur-3xl"
+          className="absolute left-1/2 top-[26%] aspect-square h-[72%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--glow)_0%,transparent_70%)]"
         />
         <motion.div
           style={{ rotate: frameTilt }}

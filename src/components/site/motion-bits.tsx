@@ -1,5 +1,13 @@
 import { animate, motion, useMotionValue, useSpring } from "motion/react";
-import { useId, useRef, type ElementType, type PointerEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ElementType,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -105,8 +113,30 @@ export function Magnetic({ children, className }: { children: ReactNode; classNa
   );
 }
 
-/** Tilts its child in 3D toward the pointer (mouse only). */
-export function Tilt({ children, className }: { children: ReactNode; className?: string }) {
+/** Tilts its child in 3D toward the pointer (fine-pointer desktop only; pass-through on touch). */
+export function Tilt({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string | undefined;
+}) {
+  const [fine, setFine] = useState(false);
+  useEffect(() => {
+    setFine(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }, []);
+
+  if (!fine) return <div className={className}>{children}</div>;
+  return <TiltInner className={className}>{children}</TiltInner>;
+}
+
+function TiltInner({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string | undefined;
+}) {
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const srx = useSpring(rx, { stiffness: 160, damping: 16 });

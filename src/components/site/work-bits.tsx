@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { clientSites, experience, type ClientSite } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -220,12 +220,16 @@ function DeckCard({
   total,
   progress,
   active,
+  visible,
+  eager,
 }: {
   site: ClientSite;
   index: number;
   total: number;
   progress: MotionValue<number>;
   active: boolean;
+  visible: boolean;
+  eager: boolean;
 }) {
   // t < 0: still on its way in. t = 0: on top. t > 0: buried under t newer cards.
   const t = useTransform(progress, (v) => v * (total - 1) - index);
@@ -241,9 +245,18 @@ function DeckCard({
 
   return (
     <motion.li
-      style={{ x, y, scale, rotate, opacity, zIndex: index }}
+      style={{
+        x,
+        y,
+        scale,
+        rotate,
+        opacity,
+        zIndex: index,
+        visibility: visible ? "visible" : "hidden",
+      }}
       className={cn(
-        "origin-top [grid-area:1/1] will-change-transform",
+        "origin-top [grid-area:1/1]",
+        visible && "will-change-transform",
         !active && "pointer-events-none",
       )}
     >
@@ -257,7 +270,12 @@ function DeckCard({
         aria-label={`${site.name}, opens ${site.domain} in a new tab`}
       >
         <Tilt>
-          <BrowserFrame src={site.thumb} alt={`${site.name} home page`} domain={site.domain} />
+          <BrowserFrame
+            src={site.thumb}
+            alt={`${site.name} home page`}
+            domain={site.domain}
+            priority={eager}
+          />
         </Tilt>
         <motion.span
           aria-hidden
@@ -296,6 +314,8 @@ function SpinBadge({ progress, className }: { progress: MotionValue<number>; cla
   );
 }
 
+const DECK_SHOTS = clientSites.filter((s) => s.thumb && s.url);
+
 /**
  * The live client sites as a deck that pins under the hero: each scroll step throws
  * the next site onto the pile while its name, category and number swap beside it.
@@ -303,17 +323,57 @@ function SpinBadge({ progress, className }: { progress: MotionValue<number>; cla
 export function SiteWall() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const shots = clientSites.filter((s) => s.thumb && s.url);
+  const shots = DECK_SHOTS;
   const total = shots.length;
   const [active, setActive] = useState(0);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 32, restDelta: 0.0005 });
+  const p = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 30,
+    mass: 0.45,
+    restDelta: 0.002,
+  });
   const ghostX = useTransform(p, [0, 1], ["4%", "-58%"]);
   useMotionValueEvent(p, "change", (v) => {
     const i = Math.min(total - 1, Math.max(0, Math.round(v * (total - 1))));
     setActive((prev) => (prev === i ? prev : i));
   });
+
+  // Warm-decode deck thumbnails as soon as the user scrolls near this section so incoming cards
+  // never stutter waiting for lazy horizontal decode on mobile.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduce) return;
+    let cancelled = false;
+    const warm = () => {
+      DECK_SHOTS.forEach((s, idx) => {
+        if (!s.thumb || idx < 2) return;
+        const img = new window.Image();
+        img.decoding = "async";
+        img.src = s.thumb;
+        if (!cancelled) void img.decode?.().catch(() => {});
+      });
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      warm();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          warm();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" },
+    );
+    io.observe(el);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
+  }, [reduce]);
 
   const heading = (
     <div>
@@ -355,11 +415,11 @@ export function SiteWall() {
 
   return (
     <section ref={ref} style={{ height: `${total * 36 + 100}svh` }} className="relative">
-      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-clip pt-16">
+      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-clip pt-16 [contain:layout_style_paint]">
         <motion.p
           aria-hidden
           style={{ x: ghostX }}
-          className="font-display pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 whitespace-nowrap text-[42svh] text-foreground/[0.045]"
+          className="font-display pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 whitespace-nowrap text-[42svh] text-foreground/[0.045] will-change-transform"
         >
           Real work · Live client sites · Real work
         </motion.p>
@@ -370,7 +430,7 @@ export function SiteWall() {
           <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
             <div
               aria-hidden
-              className="absolute -inset-6 rounded-full bg-[var(--glow)] blur-3xl sm:-inset-12"
+              className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,var(--glow)_0%,transparent_68%)] sm:-inset-12"
             />
             <ul className="relative grid pt-12">
               {shots.map((s, i) => (
@@ -381,6 +441,8 @@ export function SiteWall() {
                   total={total}
                   progress={p}
                   active={i === active}
+                  visible={i >= active - 3 && i <= active + 2}
+                  eager={i < 2 || (i >= active && i <= active + 3)}
                 />
               ))}
             </ul>
@@ -431,10 +493,10 @@ export function SiteWall() {
                   <motion.div
                     key={site.name}
                     className="min-w-0 [grid-area:1/1]"
-                    initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -28, filter: "blur(8px)" }}
-                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <h3 className="font-display break-words text-4xl sm:text-6xl">{site.name}</h3>
                     <p className="label-mono mt-3 flex items-center gap-2 text-muted-foreground">
