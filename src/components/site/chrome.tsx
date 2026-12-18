@@ -105,9 +105,9 @@ export function Intro() {
   const pctRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    let seen = false;
+    let seen = document.documentElement.dataset["intro"] === "seen";
     try {
-      seen = sessionStorage.getItem("intro") === "1";
+      seen = seen || sessionStorage.getItem("intro") === "1";
       sessionStorage.setItem("intro", "1");
     } catch {
       /* storage unavailable */
@@ -131,12 +131,15 @@ export function Intro() {
     });
 
     const skip = () => setShow(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") skip();
+    };
     const t = window.setTimeout(skip, remainMs);
-    window.addEventListener("keydown", skip);
+    window.addEventListener("keydown", onKey);
     return () => {
       ctrl.stop();
       window.clearTimeout(t);
-      window.removeEventListener("keydown", skip);
+      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
@@ -219,7 +222,11 @@ export function Intro() {
               </span>
               <button
                 type="button"
-                className="rounded-full border border-lime/35 bg-ink/70 px-3.5 py-1 text-lime transition-colors hover:bg-lime hover:text-ink"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShow(false);
+                }}
+                className="min-h-11 rounded-full border border-lime/35 bg-ink/70 px-4 text-lime transition-colors hover:bg-lime hover:text-ink"
               >
                 Skip intro
               </button>
@@ -422,7 +429,7 @@ export function Nav() {
   const closeMenu = () => setMenu(false);
 
   const iconBtn =
-    "flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background/70 backdrop-blur-md transition-colors hover:bg-foreground hover:text-background touch-manipulation";
+    "flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-background/70 backdrop-blur-md transition-colors hover:bg-foreground hover:text-background touch-manipulation";
 
   return (
     <>
@@ -432,7 +439,7 @@ export function Nav() {
             to="/"
             onClick={closeMenu}
             aria-label={`${site.name}, home`}
-            className="flex items-center gap-2.5 justify-self-start rounded-full border border-border bg-background/70 py-1.5 pl-1.5 pr-4 backdrop-blur-md touch-manipulation"
+            className="flex min-h-11 items-center gap-2.5 justify-self-start rounded-full border border-border bg-background/70 py-1.5 pl-1.5 pr-4 backdrop-blur-md touch-manipulation"
           >
             <span
               aria-hidden="true"

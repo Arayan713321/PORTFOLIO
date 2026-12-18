@@ -10,7 +10,6 @@ import hendrixShot from "@/assets/sites/hendrix.webp";
 import p2cShot from "@/assets/sites/p2c.webp";
 import txhydShot from "@/assets/sites/txhyd.webp";
 import hplcShot from "@/assets/sites/hplc-engineers.webp";
-import ucblShot from "@/assets/sites/uc-brand-labs.webp";
 import truthBeautyShot from "@/assets/sites/truth-beauty.webp";
 import yeboShot from "@/assets/sites/yebo.webp";
 import syntrixShot from "@/assets/sites/syntrix-ai.webp";
@@ -23,7 +22,8 @@ export const site = {
   name: "Arayan Kumar Shaw",
   firstName: "Arayan",
   restName: "Kumar Shaw",
-  roles: ["Web Developer", "Software Developer", "AI Application Developer"],
+  roles: ["Web Developer", "Software Developer", "AI Application Developer (in progress)"],
+  headline: "Web Developer | Software Developer | AI Application Developer (in progress)",
   tagline: "Shopify and web developer building toward AI applications.",
   email: "arayan713321@gmail.com",
   siteUrl: "https://arayan-kumar-shaw.vercel.app",
@@ -56,6 +56,7 @@ export type JourneyIcon = "study" | "mobile" | "freelance" | "store" | "web" | "
 
 export type Experience = {
   company: string;
+  companyUrl?: string;
   role: string;
   period: string;
   note?: string;
@@ -73,7 +74,7 @@ export const experience: Experience[] = [
     period: TODO,
     icon: "freelance",
     summary:
-      "Implemented a 30+ page website from a client-provided design (development and implementation only, not the visual design), including HubSpot-based details capture.",
+      "30+ page website built from a client-provided design (implementation only, not the visual design), including HubSpot-based details capture.",
     sites: [
       {
         name: "YEBO Group",
@@ -85,6 +86,7 @@ export const experience: Experience[] = [
   },
   {
     company: "UC Brand Labs",
+    companyUrl: "https://ucbrandlabs.com",
     role: "Web Developer",
     period: "Jun 2026 to present",
     note: "Remote",
@@ -153,21 +155,20 @@ export const experience: Experience[] = [
         category: "WordPress · Custom coding",
         thumb: hplcShot,
       },
-      {
-        name: "UC Brand Labs",
-        url: "https://ucbrandlabs.com",
-        category: "WordPress",
-        thumb: ucblShot,
-      },
-      // aurejewellery.com currently shows a "taking a pause" page. TODO: link it again when it is back
+      // aurejewellery.com currently shows a "taking a pause" page (HTTP 503).
       {
         name: "Auré Jewellery",
-        url: null,
+        url: "https://aurejewellery.com",
         category: "WordPress · Custom",
         status: "Paused right now",
       },
-      // The store address in the document shows "Store unavailable". TODO: add a working link
-      { name: "Lyve", url: null, category: "Shopify · JavaScript", status: "Not live right now" },
+      // lyve-india.myshopify.com currently shows a Shopify "Store unavailable" page.
+      {
+        name: "Lyve",
+        url: "https://lyve-india.myshopify.com",
+        category: "Shopify · JavaScript",
+        status: "Store unavailable",
+      },
     ],
   },
   {
@@ -184,10 +185,20 @@ export const experience: Experience[] = [
         category: "Shopify",
         thumb: truthBeautyShot,
       },
-      // trylab91.com / www.trylab91.com failed DNS resolution (ERR_NAME_NOT_RESOLVED). TODO: restore link if domain comes back online
-      { name: "Lab91", url: null, category: "Shopify", status: "Not live right now" },
-      // us.trytruthandbeauty.com shows "Store unavailable". TODO: add a working link
-      { name: "Truth & Beauty US", url: null, category: "Shopify", status: "Not live right now" },
+      // www.trylab91.com currently fails DNS resolution (ERR_NAME_NOT_RESOLVED).
+      {
+        name: "Lab91",
+        url: "https://www.trylab91.com",
+        category: "Shopify",
+        status: "Currently offline",
+      },
+      // us.trytruthandbeauty.com currently shows a Shopify "Store unavailable" page.
+      {
+        name: "Truth & Beauty US",
+        url: "https://us.trytruthandbeauty.com",
+        category: "Shopify",
+        status: "Store unavailable",
+      },
     ],
   },
   {
@@ -234,7 +245,7 @@ export const clientSites: ClientSite[] = [
     via: job.company,
     category: s.category,
     thumb: s.thumb ?? null,
-    status: s.url ? null : (s.status ?? "Link to be added"),
+    status: s.status ?? (s.url ? null : "Link to be added"),
   })),
 );
 
@@ -427,6 +438,7 @@ export type JourneyStep = {
   icon: JourneyIcon;
   period: string;
   title: string;
+  companyUrl?: string | undefined;
   subtitle: string;
   text: string;
   sites: SiteLink[];
@@ -438,6 +450,7 @@ export const journey: JourneyStep[] = [...experience].reverse().map((job) => ({
   icon: job.icon,
   period: job.period,
   title: job.company,
+  companyUrl: job.companyUrl,
   subtitle: job.role,
   text: job.summary,
   sites: job.sites,

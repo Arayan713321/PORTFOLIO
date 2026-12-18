@@ -53,12 +53,16 @@ function RoleRotator() {
 
   return (
     <div className="flex items-center gap-3">
-      <p className="sr-only">{roles.join(", ")}</p>
-      <div aria-hidden className="relative h-9 min-w-0 flex-1 overflow-hidden sm:h-10">
+      <div
+        role="region"
+        aria-label={roles.join(", ")}
+        className="relative min-h-14 min-w-0 flex-1 overflow-hidden sm:min-h-10"
+      >
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
+            aria-hidden="true"
             key={i}
-            className="absolute left-0 top-0 whitespace-nowrap text-2xl font-semibold text-highlight sm:text-3xl"
+            className="absolute inset-x-0 top-0 text-xl font-semibold leading-tight text-highlight sm:whitespace-nowrap sm:text-3xl"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "-100%" }}
@@ -72,7 +76,7 @@ function RoleRotator() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? "Play role rotation" : "Pause role rotation"}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground"
+        className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground"
       >
         {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
       </button>

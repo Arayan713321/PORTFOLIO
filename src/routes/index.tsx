@@ -7,9 +7,10 @@ import { Hero, Showcase } from "@/components/site/sections";
 import { SiteWall } from "@/components/site/work-bits";
 import { site, skills } from "@/data/site";
 
-const title = "Arayan Kumar Shaw | Web Developer, Software Developer, AI Application Developer";
+const title =
+  "Arayan Kumar Shaw | Web Developer | Software Developer | AI Application Developer (in progress)";
 const description =
-  "Arayan Kumar Shaw is a Shopify and web developer building toward AI applications. See live client sites, professional work, projects, education and skills.";
+  "Arayan Kumar Shaw — Web Developer | Software Developer | AI Application Developer (in progress). Shopify and web developer building toward AI applications.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

@@ -100,7 +100,7 @@ function ProjectPage() {
         <div className="shell pb-12 pt-36 sm:pt-44">
           <Link
             to="/work"
-            className="label-mono inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
+            className="label-mono inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" /> All work
           </Link>

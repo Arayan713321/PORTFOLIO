@@ -100,7 +100,7 @@ export function Poster({
     </div>
   );
   return (
-    <div className="relative size-full overflow-hidden bg-ink text-peach">
+    <div aria-hidden="true" className="relative size-full overflow-hidden bg-ink text-peach">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(var(--peach)_1px,transparent_1px)] bg-[size:16px_16px] opacity-10"
@@ -189,7 +189,19 @@ export function ClientGrid() {
       {groups.map((job, groupIdx) => (
         <section key={job.company} className="shell">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-border pb-5">
-            <Reveal as="h2" text={job.company} className="font-display text-5xl sm:text-7xl" />
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <Reveal as="h2" text={job.company} className="font-display text-5xl sm:text-7xl" />
+              {job.companyUrl && (
+                <a
+                  href={job.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label-mono inline-flex items-center gap-1 text-highlight underline decoration-highlight/60 underline-offset-4 hover:decoration-highlight"
+                >
+                  Employer website <ArrowUpRight className="size-3.5" />
+                </a>
+              )}
+            </div>
             <p className="label-mono text-muted-foreground">
               {job.role}
               {job.period !== "TODO" && ` · ${job.period}`}

@@ -92,11 +92,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#101526" },
-      { title: "Arayan Kumar Shaw | Web & AI Application Developer" },
+      {
+        title:
+          "Arayan Kumar Shaw | Web Developer | Software Developer | AI Application Developer (in progress)",
+      },
       {
         name: "description",
         content:
-          "Portfolio of Arayan Kumar Shaw: Shopify and web developer building toward AI applications.",
+          "Portfolio of Arayan Kumar Shaw — Web Developer | Software Developer | AI Application Developer (in progress), Shopify and web developer building toward AI applications.",
       },
       { name: "author", content: "Arayan Kumar Shaw" },
       { property: "og:site_name", content: "Arayan Kumar Shaw" },
@@ -126,7 +129,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark');if(sessionStorage.getItem('intro'))document.documentElement.dataset.intro='seen'}catch(e){}(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='${GOOGLE_FONTS_URL}';document.head.appendChild(l);})();`,
+            __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark');if(sessionStorage.getItem('intro')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.intro='seen'}else{var sk=function(e){if(!e||e.type!=='keydown'||e.key==='Enter'||e.key==='Escape'||e.key===' '){document.documentElement.dataset.intro='seen';try{sessionStorage.setItem('intro','1')}catch(x){};window.removeEventListener('keydown',sk);}};window.addEventListener('keydown',sk,{once:true});}}catch(e){}(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='${GOOGLE_FONTS_URL}';document.head.appendChild(l);})();`,
           }}
         />
         <noscript>

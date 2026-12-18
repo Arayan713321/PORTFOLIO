@@ -276,6 +276,9 @@ html[data-intro="seen"] .intro-overlay {
 .intro-bar-anim {
   animation: intro-bar 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+html[data-intro="seen"] .intro-overlay {
+  display: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .wall-col,

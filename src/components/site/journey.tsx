@@ -175,7 +175,22 @@ export function Journey() {
                   {step.period !== TODO && ` · ${step.period}`}
                 </p>
                 <h3 className="font-display mt-2 break-words text-4xl sm:text-5xl">{step.title}</h3>
-                <p className="mt-2 font-semibold text-highlight">{step.subtitle}</p>
+                <p className="mt-2 font-semibold text-highlight">
+                  {step.subtitle}
+                  {step.companyUrl && (
+                    <>
+                      {" · "}
+                      <a
+                        href={step.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-highlight/60 underline-offset-4 hover:decoration-highlight"
+                      >
+                        Employer website
+                      </a>
+                    </>
+                  )}
+                </p>
                 <p className={cn("mt-3 max-w-xl text-muted-foreground", left && "md:ml-auto")}>
                   {step.text}
                 </p>

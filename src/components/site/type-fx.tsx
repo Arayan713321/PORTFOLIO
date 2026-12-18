@@ -63,7 +63,7 @@ export function LetterWall({ text, className }: { text: string; className?: stri
                       ? { style: { animationDelay: `${((c * 1.3 + r * 0.7) % 6).toFixed(1)}s` } }
                       : {})}
                   >
-                    {letters[(c * 3 + r) % letters.length]}
+                    {letters[(c + r) % letters.length]}
                   </span>
                 );
               }),

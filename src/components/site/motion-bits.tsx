@@ -35,11 +35,10 @@ export function Reveal({
     }),
   };
   return (
-    <Tag className={className}>
-      <span className="sr-only">{text}</span>
+    <Tag aria-label={text} className={className}>
       {/* The observed element is the unclipped wrapper, so the reveal fires reliably. */}
       <motion.span
-        aria-hidden
+        aria-hidden="true"
         className="inline"
         initial="hide"
         {...(immediate ? { animate: "show" } : { whileInView: "show" })}
@@ -223,7 +222,10 @@ export function Marquee({ items, className }: { items: string[]; className?: str
     </ul>
   );
   return (
-    <div className={cn("group overflow-hidden bg-lime py-4 text-ink sm:py-6", className)}>
+    <div
+      aria-hidden="true"
+      className={cn("group overflow-hidden bg-lime py-4 text-ink sm:py-6", className)}
+    >
       <div className="marquee-track flex w-max animate-marquee group-hover:[animation-play-state:paused]">
         {row(false)}
         {row(true)}
