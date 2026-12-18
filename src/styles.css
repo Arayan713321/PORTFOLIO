@@ -205,10 +205,92 @@ html[data-intro="seen"] .intro-overlay {
   }
 }
 
+/* Splash intro: pure CSS keyframes start on first paint before JS hydration */
+@keyframes intro-spin-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes intro-spin-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes intro-stroke {
+  from {
+    stroke-dashoffset: 380;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes intro-rule {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@keyframes intro-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.intro-ring-cw {
+  animation: intro-spin-cw 16s linear infinite;
+}
+.intro-ring-ccw {
+  animation: intro-spin-ccw 12s linear infinite;
+}
+.intro-monogram-path {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: intro-stroke 1.35s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.intro-rise-1 {
+  animation: intro-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.intro-rise-2 {
+  animation: intro-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.intro-rule-anim {
+  animation: intro-rule 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+.intro-bar-anim {
+  animation: intro-bar 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wall-col,
-  .wall-hot {
+  .wall-hot,
+  .intro-ring-cw,
+  .intro-ring-ccw,
+  .intro-monogram-path,
+  .intro-rise-1,
+  .intro-rise-2,
+  .intro-rule-anim,
+  .intro-bar-anim {
     animation: none !important;
+  }
+  .intro-monogram-path {
+    stroke-dashoffset: 0;
   }
   .marquee-track {
     animation: none !important;

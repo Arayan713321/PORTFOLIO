@@ -113,8 +113,12 @@ export function Intro() {
       return;
     }
 
-    const ctrl = animate(0, 100, {
-      duration: 1.5,
+    const elapsed = typeof performance !== "undefined" ? performance.now() : 0;
+    const remainMs = Math.min(1650, Math.max(1150, Math.round(1650 - elapsed)));
+    const startPct = Math.min(35, Math.round((elapsed / 1650) * 100));
+
+    const ctrl = animate(startPct, 100, {
+      duration: Math.max(0.9, (remainMs - 80) / 1000),
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => {
         if (pctRef.current)
@@ -123,7 +127,7 @@ export function Intro() {
     });
 
     const skip = () => setShow(false);
-    const t = window.setTimeout(skip, 1600);
+    const t = window.setTimeout(skip, remainMs);
     window.addEventListener("keydown", skip);
     return () => {
       ctrl.stop();
@@ -152,70 +156,53 @@ export function Intro() {
           />
 
           {/* Top bar */}
-          <motion.div
-            className="label-mono relative flex items-center justify-between gap-4 text-lime/75"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="label-mono relative flex items-center justify-between gap-4 text-lime/80">
             <span className="inline-flex items-center gap-2">
               <span aria-hidden className="size-2 animate-pulse rounded-full bg-lime" />
               {site.roles[0]}
             </span>
             <span>Portfolio · 2026</span>
-          </motion.div>
+          </div>
 
-          {/* Centerpiece: rotating dashed ring + self-drawing monogram + masked split typography */}
+          {/* Centerpiece: orbital rings + CSS self-drawing monogram + masked kinetic typography */}
           <div className="relative flex flex-1 flex-col items-center justify-center py-6 text-center">
-            <motion.div
+            <div
               aria-hidden
               className="pointer-events-none relative flex size-44 items-center justify-center sm:size-64"
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
-              <motion.span
-                className="absolute inset-0 rounded-full border border-dashed border-lime/30"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 16, ease: "linear", repeat: Infinity }}
-              />
-              <motion.span
-                className="absolute inset-4 rounded-full border border-peach/20 sm:inset-5"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 12, ease: "linear", repeat: Infinity }}
-              />
-              <Monogram immediate duration={1.4} className="size-24 text-lime sm:size-36" />
-            </motion.div>
+              <span className="intro-ring-cw absolute inset-0 rounded-full border border-dashed border-lime/30" />
+              <span className="intro-ring-ccw absolute inset-4 rounded-full border border-peach/20 sm:inset-5" />
+              <svg
+                viewBox="0 0 100 100"
+                fill="none"
+                className="size-24 overflow-visible text-lime sm:size-36"
+              >
+                <path
+                  d="M14 98 L50 4 L86 98 L26 58 L106 58"
+                  stroke="currentColor"
+                  strokeWidth={2.6}
+                  strokeLinejoin="miter"
+                  className="intro-monogram-path"
+                />
+              </svg>
+            </div>
 
             <div className="relative -mt-4 flex flex-col items-center sm:-mt-6">
               <div className="overflow-hidden px-2">
-                <motion.p
-                  className="font-display text-[17vw] leading-[0.86] tracking-tight sm:text-[10.5vw]"
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <p className="intro-rise-1 font-display text-[17vw] leading-[0.86] tracking-tight sm:text-[10.5vw]">
                   {site.firstName}
-                </motion.p>
+                </p>
               </div>
 
-              <motion.div
+              <div
                 aria-hidden
-                className="my-2 h-px w-28 origin-center bg-gradient-to-r from-transparent via-lime to-transparent sm:my-3 sm:w-48"
-                initial={{ scaleX: 0, opacity: 0 }}
-                animate={{ scaleX: 1, opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="intro-rule-anim my-2 h-px w-28 origin-center bg-gradient-to-r from-transparent via-lime to-transparent sm:my-3 sm:w-48"
               />
 
               <div className="overflow-hidden px-2 pb-1">
-                <motion.p
-                  className="font-serif text-[8.5vw] italic leading-none text-peach sm:text-[4.6vw]"
-                  initial={{ y: "115%", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <p className="intro-rise-2 font-serif text-[8.5vw] italic leading-none text-peach sm:text-[4.6vw]">
                   {site.restName}
-                </motion.p>
+                </p>
               </div>
             </div>
           </div>
@@ -234,12 +221,7 @@ export function Intro() {
               </button>
             </div>
             <div className="h-1 w-full overflow-hidden rounded-full bg-lime/15">
-              <motion.div
-                className="h-full w-full origin-left bg-lime"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-              />
+              <div className="intro-bar-anim h-full w-full origin-left bg-lime" />
             </div>
           </div>
         </motion.div>
