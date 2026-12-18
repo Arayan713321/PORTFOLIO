@@ -1,4 +1,4 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import Lenis from "lenis";
 import { ArrowUpRight, Command as CommandIcon, Menu, Moon, Sun, X } from "lucide-react";
 import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
@@ -83,7 +83,11 @@ export function SmoothScroll() {
       return;
     }
     const lenis = lenisRef.current;
-    if (!lenis) return;
+    if (!lenis) {
+      if (!back.current) window.scrollTo(0, 0);
+      back.current = false;
+      return;
+    }
     if (back.current) {
       back.current = false;
       requestAnimationFrame(() => lenis.scrollTo(window.scrollY, { immediate: true, force: true }));
@@ -390,89 +394,118 @@ export function Nav() {
   const dark = useTheme();
   const [menu, setMenu] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const router = useRouter();
   useEffect(() => setMenu(false), [pathname]);
 
+  // Preload top-level nav route chunks gently after mount so desktop and mobile clicks are instant.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      for (const item of NAV) {
+        if (item.to !== pathname) {
+          void router.preloadRoute({ to: item.to }).catch(() => {});
+        }
+      }
+    }, 1200);
+    return () => window.clearTimeout(t);
+  }, [router, pathname]);
+
+  // Prevent background scroll bleed while the mobile menu overlay is open.
+  useEffect(() => {
+    if (!menu) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menu]);
+
+  const closeMenu = () => setMenu(false);
+
   const iconBtn =
-    "flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background/70 backdrop-blur-md transition-colors hover:bg-foreground hover:text-background";
+    "flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background/70 backdrop-blur-md transition-colors hover:bg-foreground hover:text-background touch-manipulation";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-4">
-        <Link
-          to="/"
-          aria-label={`${site.name}, home`}
-          className="flex items-center gap-2.5 justify-self-start rounded-full border border-border bg-background/70 py-1.5 pl-1.5 pr-4 backdrop-blur-md"
-        >
-          <span
-            aria-hidden="true"
-            className="flex size-7 items-center justify-center rounded-full bg-lime text-ink"
+    <>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-4">
+          <Link
+            to="/"
+            onClick={closeMenu}
+            aria-label={`${site.name}, home`}
+            className="flex items-center gap-2.5 justify-self-start rounded-full border border-border bg-background/70 py-1.5 pl-1.5 pr-4 backdrop-blur-md touch-manipulation"
           >
-            <Monogram className="size-4" />
-          </span>
-          <span className="label-mono hidden sm:inline">{site.name}</span>
-          <span className="label-mono sm:hidden">Arayan</span>
-        </Link>
-
-        <nav
-          aria-label="Main"
-          className="hidden rounded-full border border-border bg-background/70 p-1 backdrop-blur-md md:flex"
-        >
-          {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className="rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-foreground/10"
-              activeProps={{ className: "bg-foreground text-background hover:bg-foreground" }}
+            <span
+              aria-hidden="true"
+              className="flex size-7 items-center justify-center rounded-full bg-lime text-ink"
             >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
+              <Monogram className="size-4" />
+            </span>
+            <span className="label-mono hidden sm:inline">{site.name}</span>
+            <span className="label-mono sm:hidden">Arayan</span>
+          </Link>
 
-        <div className="col-start-3 flex items-center gap-2 justify-self-end">
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
-            className="label-mono hidden h-10 items-center gap-1.5 rounded-full border border-border bg-background/70 px-3.5 backdrop-blur-md transition-colors hover:bg-foreground hover:text-background sm:flex"
-            aria-label="Open command palette"
+          <nav
+            aria-label="Main"
+            className="hidden rounded-full border border-border bg-background/70 p-1 backdrop-blur-md md:flex"
           >
-            <CommandIcon className="size-3.5" />K
-          </button>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={iconBtn}
-            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMenu((m) => !m)}
-            className={cn(iconBtn, "md:hidden")}
-            aria-label={menu ? "Close menu" : "Open menu"}
-            aria-expanded={menu}
-          >
-            {menu ? <X className="size-4" /> : <Menu className="size-4" />}
-          </button>
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                className="rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-foreground/10"
+                activeProps={{ className: "bg-foreground text-background hover:bg-foreground" }}
+              >
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="col-start-3 flex items-center gap-2 justify-self-end">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
+              className="label-mono hidden h-10 items-center gap-1.5 rounded-full border border-border bg-background/70 px-3.5 backdrop-blur-md transition-colors hover:bg-foreground hover:text-background sm:flex"
+              aria-label="Open command palette"
+            >
+              <CommandIcon className="size-3.5" />K
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={iconBtn}
+              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            >
+              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMenu((m) => !m)}
+              className={cn(iconBtn, "md:hidden")}
+              aria-label={menu ? "Close menu" : "Open menu"}
+              aria-expanded={menu}
+            >
+              {menu ? <X className="size-4" /> : <Menu className="size-4" />}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <AnimatePresence>
         {menu && (
           <motion.nav
             aria-label="Mobile"
-            className="fixed inset-0 -z-10 flex flex-col justify-end bg-lime px-6 pb-12 pt-28 text-ink md:hidden"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-40 flex flex-col justify-end overflow-y-auto bg-lime px-6 pb-10 pt-24 text-ink md:hidden"
+            initial={{ opacity: 0, y: "-4%" }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: "-4%" }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             {[{ to: "/", label: "Home" } as const, ...NAV].map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                className="font-display border-b border-ink/20 py-3 text-6xl"
+                onClick={closeMenu}
+                className="font-display block border-b border-ink/20 py-3 text-5xl transition-opacity active:opacity-65 touch-manipulation sm:text-6xl"
               >
                 {n.label}
               </Link>
@@ -487,7 +520,7 @@ export function Nav() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
 
@@ -508,13 +541,13 @@ export function PageTransition({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed inset-0 z-[60] origin-top bg-lime"
         initial={isFirst ? false : { scaleY: 1 }}
         animate={{ scaleY: 0 }}
-        transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.38, ease: [0.76, 0, 0.24, 1] }}
       />
       <motion.main
         key={pathname}
-        initial={isFirst ? false : { opacity: 0, y: 40 }}
+        initial={isFirst ? false : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.36, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.main>
