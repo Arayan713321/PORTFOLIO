@@ -139,7 +139,17 @@ export function Scramble({
 }
 
 /** The letter A as one angular line that draws itself. */
-export function Monogram({ className, delay = 0 }: { className?: string; delay?: number }) {
+export function Monogram({
+  className,
+  delay = 0,
+  duration = 1.7,
+  immediate = false,
+}: {
+  className?: string;
+  delay?: number;
+  duration?: number;
+  immediate?: boolean;
+}) {
   return (
     <svg
       aria-hidden
@@ -153,9 +163,10 @@ export function Monogram({ className, delay = 0 }: { className?: string; delay?:
         strokeWidth={2.6}
         strokeLinejoin="miter"
         initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.7, ease: [0.76, 0, 0.24, 1], delay }}
+        {...(immediate
+          ? { animate: { pathLength: 1 } }
+          : { whileInView: { pathLength: 1 }, viewport: { once: true } })}
+        transition={{ duration, ease: [0.76, 0, 0.24, 1], delay }}
       />
     </svg>
   );

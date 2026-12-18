@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import Lenis from "lenis";
 import { ArrowUpRight, Command as CommandIcon, Menu, Moon, Sun, X } from "lucide-react";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
+import { animate, AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import {
@@ -95,9 +95,11 @@ export function SmoothScroll() {
   return null;
 }
 
-/* ---------- Intro (under 2.5s, skippable, once per visit) ---------- */
+/* ---------- Intro (~1.6s, skippable, once per visit) ---------- */
 export function Intro() {
   const [show, setShow] = useState(true);
+  const pctRef = useRef<HTMLSpanElement>(null);
+
   useEffect(() => {
     let seen = false;
     try {
@@ -110,10 +112,21 @@ export function Intro() {
       setShow(false);
       return;
     }
+
+    const ctrl = animate(0, 100, {
+      duration: 1.5,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => {
+        if (pctRef.current)
+          pctRef.current.textContent = `${String(Math.round(v)).padStart(2, "0")}%`;
+      },
+    });
+
     const skip = () => setShow(false);
-    const t = window.setTimeout(skip, 900);
+    const t = window.setTimeout(skip, 1600);
     window.addEventListener("keydown", skip);
     return () => {
+      ctrl.stop();
       window.clearTimeout(t);
       window.removeEventListener("keydown", skip);
     };
@@ -123,32 +136,111 @@ export function Intro() {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="intro-overlay fixed inset-0 z-[100] flex flex-col justify-between bg-ink p-6 text-lime sm:p-10"
+          className="intro-overlay fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-ink p-5 text-lime sm:p-10"
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
           onClick={() => setShow(false)}
         >
-          <Monogram className="pointer-events-none absolute top-1/2 left-1/2 h-[58%] -translate-x-1/2 -translate-y-1/2 text-lime/25" />
-          <div className="label-mono flex justify-between text-lime/70">
-            <span>{site.roles[0]}</span>
-            <span>Portfolio</span>
-          </div>
-          <Reveal
-            as="div"
-            immediate
-            text={site.name}
-            className="font-display text-[15vw] sm:text-[11vw]"
+          {/* Ambient radial glow + subtle blueprint dot texture */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,oklch(0.885_0.19_122/16%),transparent_62%)]"
           />
-          <div className="flex items-end justify-between gap-4">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--lime)_1px,transparent_1px)] bg-[size:26px_26px] opacity-[0.07]"
+          />
+
+          {/* Top bar */}
+          <motion.div
+            className="label-mono relative flex items-center justify-between gap-4 text-lime/75"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden className="size-2 animate-pulse rounded-full bg-lime" />
+              {site.roles[0]}
+            </span>
+            <span>Portfolio · 2026</span>
+          </motion.div>
+
+          {/* Centerpiece: rotating dashed ring + self-drawing monogram + masked split typography */}
+          <div className="relative flex flex-1 flex-col items-center justify-center py-6 text-center">
             <motion.div
-              className="h-1 w-full origin-left bg-lime"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.85, ease: "easeInOut" }}
-            />
-            <button type="button" className="label-mono shrink-0 underline underline-offset-4">
-              Skip intro
-            </button>
+              aria-hidden
+              className="pointer-events-none relative flex size-44 items-center justify-center sm:size-64"
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.span
+                className="absolute inset-0 rounded-full border border-dashed border-lime/30"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 16, ease: "linear", repeat: Infinity }}
+              />
+              <motion.span
+                className="absolute inset-4 rounded-full border border-peach/20 sm:inset-5"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 12, ease: "linear", repeat: Infinity }}
+              />
+              <Monogram immediate duration={1.4} className="size-24 text-lime sm:size-36" />
+            </motion.div>
+
+            <div className="relative -mt-4 flex flex-col items-center sm:-mt-6">
+              <div className="overflow-hidden px-2">
+                <motion.p
+                  className="font-display text-[17vw] leading-[0.86] tracking-tight sm:text-[10.5vw]"
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {site.firstName}
+                </motion.p>
+              </div>
+
+              <motion.div
+                aria-hidden
+                className="my-2 h-px w-28 origin-center bg-gradient-to-r from-transparent via-lime to-transparent sm:my-3 sm:w-48"
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              <div className="overflow-hidden px-2 pb-1">
+                <motion.p
+                  className="font-serif text-[8.5vw] italic leading-none text-peach sm:text-[4.6vw]"
+                  initial={{ y: "115%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {site.restName}
+                </motion.p>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom live counter + progress bar + skip button */}
+          <div className="relative space-y-3">
+            <div className="label-mono flex items-center justify-between gap-4">
+              <span ref={pctRef} className="tabular-nums text-lime">
+                00%
+              </span>
+              <button
+                type="button"
+                className="rounded-full border border-lime/35 bg-ink/70 px-3.5 py-1 text-lime transition-colors hover:bg-lime hover:text-ink"
+              >
+                Skip intro
+              </button>
+            </div>
+            <div className="h-1 w-full overflow-hidden rounded-full bg-lime/15">
+              <motion.div
+                className="h-full w-full origin-left bg-lime"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
           </div>
         </motion.div>
       )}
